@@ -19,6 +19,7 @@ public class Spinball : MonoBehaviour
     [Range(0, 15)]
     public float deceleration;
     public Camera camera;
+    public bool canJump;
     // public bool grounded;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -27,6 +28,7 @@ public class Spinball : MonoBehaviour
         rigidbody = GetComponent<Rigidbody>();
         inputVector = Vector2.zero;
         moving = false;
+        canJump = true;
         // grounded = true;
     }
 
@@ -62,12 +64,12 @@ public class Spinball : MonoBehaviour
 
     public void Jump(InputAction.CallbackContext context)
     {
-        //if (!grounded) return;
+        if (!canJump) return;
 
         if (context.performed)
         {
             rigidbody.AddForce(jumpScalar * Vector3.up.normalized);
-            //grounded = false;
+            canJump = false;
         }
     }
 
@@ -81,30 +83,15 @@ public class Spinball : MonoBehaviour
         }
     }
 
-    /*
-
-    private bool GroundedCheck(Collision collision)
-    {
-        if (grounded) return true;
-
-        if (collision.transform.tag == "Ground")
-            if (collision.transform.position.y + collision.transform.localScale.y <= transform.position.y)
-                return true;
-     
-        return false;
-    }
-
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.transform.tag == "Ground")
         {
-            if (GroundedCheck(collision)) grounded = true;
-
+            if (!canJump) canJump = true;
             Debug.Log("touched ground");
         }
     }
 
-    public bool isGrounded() { return grounded; }
-
-    */
+    public bool ableToJump() { return canJump; }
+    
 }
