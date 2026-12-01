@@ -10,32 +10,35 @@ public class Spinball : MonoBehaviour
     private Rigidbody rigidbody;
     private Vector2 inputVector;
     private bool moving;
+    private bool looking;
 
     private Vector2 horizontalInput;
+    private Vector2 lookInput;
     [Range (0, 15)]
     public float moveScalar;
     [Range(0, 3000)]
     public float jumpScalar;
     [Range(0, 15)]
     public float deceleration;
-    public Camera camera;
-    public bool canJump;
-    // public bool grounded;
+    public CameraFollow camera;
+    [Range(0f, 100f)]
+    public float cameraSpeed;
+    private bool canJump;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rigidbody = GetComponent<Rigidbody>();
         inputVector = Vector2.zero;
-        moving = false;
+        moving = looking = false;
         canJump = true;
-        // grounded = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        if (looking)
+            camera.look(cameraSpeed, lookInput);
     }
 
     void FixedUpdate()
@@ -58,7 +61,8 @@ public class Spinball : MonoBehaviour
             inputVector = context.ReadValue<Vector2>().normalized;
         } else if (context.action.WasReleasedThisDynamicUpdate())
         {
-            moving = false; 
+            moving = false;
+            inputVector = Vector2.zero;
         }
     }
 
@@ -70,6 +74,19 @@ public class Spinball : MonoBehaviour
         {
             rigidbody.AddForce(jumpScalar * Vector3.up.normalized);
             canJump = false;
+        }
+    }
+    public void Look(InputAction.CallbackContext context)
+    {
+        if (context.action.WasPerformedThisDynamicUpdate())
+        {
+            looking = true;
+            lookInput = context.ReadValue<Vector2>().normalized;
+        }
+        else if (context.action.WasReleasedThisDynamicUpdate())
+        {
+            looking = false;
+            lookInput = Vector3.zero;
         }
     }
 
