@@ -14,10 +14,10 @@ public class Spinball : MonoBehaviour
 
     private Vector2 horizontalInput;
     private Vector2 lookInput;
-    [Range (0, 15)]
     public float moveScalar;
-    [Range(0, 3000)]
     public float jumpScalar;
+    private float actualMoveSpeed;
+    private float actualJumpHeight;
     [Range(0, 15)]
     public float deceleration;
     public CameraFollow camera;
@@ -32,6 +32,9 @@ public class Spinball : MonoBehaviour
         inputVector = Vector2.zero;
         moving = looking = false;
         canJump = true;
+
+        actualMoveSpeed = PlayerPrefs.GetFloat("moveSpeed", moveScalar);
+        actualJumpHeight = PlayerPrefs.GetFloat("jumpHeight", jumpScalar);
     }
 
     // Update is called once per frame
@@ -46,7 +49,7 @@ public class Spinball : MonoBehaviour
         if (moving) //&& grounded)
         {
             rigidbody.angularDamping = rigidbody.linearDamping = 0;
-            rigidbody.AddForce(camera.transform.rotation * new Vector3(inputVector.x, 0, inputVector.y) * moveScalar);
+            rigidbody.AddForce(camera.transform.rotation * new Vector3(inputVector.x, 0, inputVector.y) * actualMoveSpeed);
         } else
         {
             rigidbody.angularDamping = rigidbody.linearDamping = 0;
@@ -72,7 +75,7 @@ public class Spinball : MonoBehaviour
 
         if (context.performed)
         {
-            rigidbody.AddForce(jumpScalar * Vector3.up.normalized);
+            rigidbody.AddForce(actualJumpHeight * Vector3.up.normalized);
             canJump = false;
         }
     }
@@ -110,5 +113,24 @@ public class Spinball : MonoBehaviour
     }
 
     public bool ableToJump() { return canJump; }
-    
+
+    public void AddBoon(BoonInfo boon)
+    {
+        actualMoveSpeed *= (1 + boon.speedBuff);
+        actualJumpHeight *= (1 + boon.jumpBuff);
+
+        PlayerPrefs.SetFloat("moveSpeed", actualMoveSpeed);
+        PlayerPrefs.SetFloat("jumpHeight", actualJumpHeight);
+    }
+
+    public float getTotalSpeedBuff ()
+    {
+        return (actualMoveSpeed / moveScalar) - 1f;
+    }
+
+    public float getTotalJumpBuff()
+    {
+        return (actualJumpHeight / jumpScalar) - 1f;
+    }
+
 }
