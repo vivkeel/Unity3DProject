@@ -21,8 +21,15 @@ public class Boon : MonoBehaviour
 
     void OnTriggerEnter(Collider collision)
     {
-        Debug.Log("Collected coin");
-        PlayerPrefs.SetInt("coincount", PlayerPrefs.GetInt("booncount", 0) + 1);
-        Destroy(gameObject);
+        if (collision.transform.tag == "Player")
+        {
+            Debug.Log("Collected boon");
+            PlayerPrefs.SetInt("booncount", PlayerPrefs.GetInt("booncount", 0) + 1);
+            AudioManager.instance.Play("boon", transform);
+
+            collision.GetComponent<Spinball>().AddBoon(info);
+
+            Destroy(gameObject);
+        }
     }
 }

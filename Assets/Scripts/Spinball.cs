@@ -3,6 +3,7 @@ using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using System.Collections;
 
 [RequireComponent(typeof(Rigidbody))]
 public class Spinball : MonoBehaviour
@@ -24,6 +25,7 @@ public class Spinball : MonoBehaviour
     [Range(0f, 100f)]
     public float cameraSpeed;
     private bool canJump;
+    private bool canPlayLandSFX;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -31,7 +33,7 @@ public class Spinball : MonoBehaviour
         rigidbody = GetComponent<Rigidbody>();
         inputVector = Vector2.zero;
         moving = looking = false;
-        canJump = true;
+        canJump = canPlayLandSFX = true;
 
         actualMoveSpeed = PlayerPrefs.GetFloat("moveSpeed", moveScalar);
         actualJumpHeight = PlayerPrefs.GetFloat("jumpHeight", jumpScalar);
@@ -77,8 +79,10 @@ public class Spinball : MonoBehaviour
         {
             rigidbody.AddForce(actualJumpHeight * Vector3.up.normalized);
             canJump = false;
+            AudioManager.instance.Play("jump", transform);
         }
     }
+
     public void Look(InputAction.CallbackContext context)
     {
         if (context.action.WasPerformedThisDynamicUpdate())
@@ -108,6 +112,8 @@ public class Spinball : MonoBehaviour
         if (collision.transform.tag == "Ground")
         {
             if (!canJump) canJump = true;
+            if (canPlayLandSFX) AudioManager.instance.Play("land", transform);
+            StartCoroutine(LandSFXCooldown());
             Debug.Log("touched ground");
         }
     }
@@ -133,4 +139,10 @@ public class Spinball : MonoBehaviour
         return (actualJumpHeight / jumpScalar) - 1f;
     }
 
+    private IEnumerator LandSFXCooldown()
+    {
+        canPlayLandSFX = false;
+        yield return new WaitForSeconds(1f);
+        canPlayLandSFX = true;
+    }
 }

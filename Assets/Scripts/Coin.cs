@@ -22,12 +22,8 @@ public class Coin : MonoBehaviour
         {
             Debug.Log("Collected coin");
             PlayerPrefs.SetInt("coincount", PlayerPrefs.GetInt("coincount", 0) + 1);
-            DeleteCoin();
+            AudioManager.instance.Play("coin", transform);
+            Destroy(gameObject);
         }
-    }
-
-    void DeleteCoin()
-    {
-        Destroy(gameObject);
     }
 }
