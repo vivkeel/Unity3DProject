@@ -1,7 +1,9 @@
 using UnityEngine;
 
 public enum SoundType { Music, SoundEffect };
-public class Sound : MonoBehaviour
+
+[CreateAssetMenu(fileName = "Sound", menuName = "Scriptable Objects/Sound")]
+public class Sound : ScriptableObject
 {
     public string soundName;
     public AudioClip sfx;
@@ -9,16 +11,4 @@ public class Sound : MonoBehaviour
     public bool loop;
     [Range(0f, 1f)]
     public float volume;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

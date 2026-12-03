@@ -393,7 +393,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.08329773, y: -52}
+  m_AnchoredPosition: {x: -0.08331299, y: -52.000008}
   m_SizeDelta: {x: -25.833405, y: -126}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &286917889
@@ -795,7 +795,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 145.40253, y: -101.88623}
-  m_SizeDelta: {x: 253.8051, y: 175.7725}
+  m_SizeDelta: {x: 253.80511, y: 175.7725}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &422684159
 MonoBehaviour:
@@ -1516,7 +1516,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -17.1, y: 88.14282}
+  m_AnchoredPosition: {x: -17.099976, y: 88.14282}
   m_SizeDelta: {x: -54, y: -206}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &683619890
@@ -2323,6 +2323,7 @@ MonoBehaviour:
   deceleration: 0.5
   camera: {fileID: 364090765}
   cameraSpeed: 0
+  smokeCloudParticles: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -2755,10 +2756,10 @@ RectTransform:
   - {fileID: 987555147}
   m_Father: {fileID: 716529120}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 820.6492, y: -444.06155}
-  m_SizeDelta: {x: 256.7017, y: 53.8769}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -133, y: 33}
+  m_SizeDelta: {x: 256.70166, y: 53.876892}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1136165909
 MonoBehaviour:
@@ -3758,7 +3759,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -193.86865, y: -101.88623}
-  m_SizeDelta: {x: 355.5425, y: 175.7725}
+  m_SizeDelta: {x: 355.54248, y: 175.7725}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2142420938
 MonoBehaviour:

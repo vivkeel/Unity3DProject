@@ -33,11 +33,6 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-
-        /*
-         foreach (Sound s in sounds) {}
-         
-         */
     }
 
     private void Update()

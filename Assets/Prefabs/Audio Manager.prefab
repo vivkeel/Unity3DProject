@@ -49,8 +49,8 @@ MonoBehaviour:
   sfxVolume: 1
   soundFXObject: {fileID: 7125674968480684464, guid: 44cf7ebf597421a479a4c5f2a8ba8757, type: 3}
   sounds:
-  - {fileID: 221668520409083442, guid: 8720aa0c11b73e6459ca2fe22a02ae89, type: 3}
-  - {fileID: 221668520409083442, guid: 8d1f1e149d1cac44689ea02a5aeb71e0, type: 3}
-  - {fileID: 221668520409083442, guid: 9ff6ec91a49e7374991794d09521de7a, type: 3}
-  - {fileID: 221668520409083442, guid: fe6d757388e4e254fbc37274c39f4727, type: 3}
-  - {fileID: 221668520409083442, guid: 40a299d7de4f569418b6ce573272e6a6, type: 3}
+  - {fileID: 11400000, guid: 94cfbec4e7a768a44afb29f5e16749b3, type: 2}
+  - {fileID: 11400000, guid: ca1a046765d406444a5d25fdd3bb2a98, type: 2}
+  - {fileID: 11400000, guid: 96b179f2abcf92a4c8a88d6b1be16f4a, type: 2}
+  - {fileID: 11400000, guid: 1241aabccd3c7784d925e4bde7a3baf9, type: 2}
+  - {fileID: 11400000, guid: d77bbb6d858c06049a25cd50c3d0efb1, type: 2}

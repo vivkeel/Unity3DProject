@@ -27,6 +27,7 @@ public class Spinball : MonoBehaviour
     public float cameraSpeed;
     private bool canJump;
     private bool canPlayLandSFX;
+    public GameObject smokeCloudParticles;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -45,12 +46,6 @@ public class Spinball : MonoBehaviour
             actualJumpHeight = PlayerPrefs.GetFloat("jumpHeight", jumpScalar);
         else
             actualJumpHeight = jumpScalar;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
     }
 
     void FixedUpdate()
@@ -106,8 +101,11 @@ public class Spinball : MonoBehaviour
         if (collision.transform.tag == "Ground")
         {
             if (!canJump) canJump = true;
-            if (canPlayLandSFX) AudioManager.instance.Play("land", transform);
-            StartCoroutine(LandSFXCooldown());
+            if (canPlayLandSFX) { 
+                AudioManager.instance.Play("land", transform);
+                if (smokeCloudParticles != null) Instantiate(smokeCloudParticles, transform.position, Quaternion.identity);
+                StartCoroutine(LandSFXCooldown());
+            }
             Debug.Log("touched ground");
         }
     }
