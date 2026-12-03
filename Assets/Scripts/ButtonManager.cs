@@ -44,6 +44,7 @@ public class ButtonManager : MonoBehaviour
         if (PlayerPrefs.GetInt("startedGame", 0) != 1) return;
 
         else SampleScene();
+        //else NewGame();
     }
 
     static public void QuitGame()
