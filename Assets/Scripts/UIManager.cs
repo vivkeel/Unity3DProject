@@ -16,7 +16,7 @@ public class UIManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        score = 0;
+        score = PlayerPrefs.GetInt("score", 0);
     }
 
     void Awake()
@@ -41,11 +41,11 @@ public class UIManager : MonoBehaviour
         if (spinball != null)
         {
             if (speedBuffText != null)
-                speedBuffText.SetText(Mathf.FloorToInt(spinball.getTotalSpeedBuff() * 100).ToString() + '%');
+                speedBuffText.SetText('+' + Mathf.FloorToInt(spinball.getTotalSpeedBuff() * 100).ToString() + "% Move Speed");
 
 
             if (jumpBuffText != null)
-                jumpBuffText.SetText(Mathf.FloorToInt(spinball.getTotalJumpBuff() * 100).ToString() + '%');
+                jumpBuffText.SetText('+' + Mathf.FloorToInt(spinball.getTotalJumpBuff() * 100).ToString() + "% Jump Height");
         }
     }
 
@@ -62,5 +62,6 @@ public class UIManager : MonoBehaviour
     static public void addScore(int points)
     {
         instance.score += points;
+        PlayerPrefs.SetInt("score", instance.score);
     }
 }
