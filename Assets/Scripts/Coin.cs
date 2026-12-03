@@ -4,11 +4,6 @@ public class Coin : MonoBehaviour
 {
     public float spinSpeed = 1f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
     // Update is called once per frame
     void Update()
@@ -23,6 +18,7 @@ public class Coin : MonoBehaviour
             Debug.Log("Collected coin");
             PlayerPrefs.SetInt("coincount", PlayerPrefs.GetInt("coincount", 0) + 1);
             AudioManager.instance.Play("coin", transform);
+            UIManager.addScore(100);
             Destroy(gameObject);
         }
     }

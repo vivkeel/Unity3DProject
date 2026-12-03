@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using System.Collections;
+using Unity.Cinemachine;
 
 [RequireComponent(typeof(Rigidbody))]
 public class Spinball : MonoBehaviour
@@ -21,7 +22,7 @@ public class Spinball : MonoBehaviour
     private float actualJumpHeight;
     [Range(0, 15)]
     public float deceleration;
-    public CameraFollow camera;
+    public Camera camera;
     [Range(0f, 100f)]
     public float cameraSpeed;
     private bool canJump;
@@ -35,26 +36,22 @@ public class Spinball : MonoBehaviour
         moving = looking = false;
         canJump = canPlayLandSFX = true;
 
-        actualMoveSpeed = PlayerPrefs.GetFloat("moveSpeed", moveScalar);
-        actualJumpHeight = PlayerPrefs.GetFloat("jumpHeight", jumpScalar);
+        actualMoveSpeed = moveScalar;
+        actualJumpHeight = jumpScalar;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (looking)
-            camera.look(cameraSpeed, lookInput);
+
     }
 
     void FixedUpdate()
     {
-        if (moving) //&& grounded)
+        if (moving) 
         {
-            rigidbody.angularDamping = rigidbody.linearDamping = 0;
-            rigidbody.AddForce(camera.transform.rotation * new Vector3(inputVector.x, 0, inputVector.y) * actualMoveSpeed);
-        } else
-        {
-            rigidbody.angularDamping = rigidbody.linearDamping = 0;
+            Vector3 moveVector = new Vector3(inputVector.x, 0, inputVector.y) * actualMoveSpeed;
+            rigidbody.AddForce(moveVector);
         } 
     }
 
@@ -97,16 +94,6 @@ public class Spinball : MonoBehaviour
         }
     }
 
-    private void OnCollisionStay(Collision collision)
-    {
-        if (collision.transform.tag == "Ground")
-        {
-            //if (GroundedCheck(collision)) grounded = true;
-            if (!moving)
-                rigidbody.angularDamping = rigidbody.linearDamping = deceleration;
-        }
-    }
-
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.transform.tag == "Ground")
@@ -118,12 +105,22 @@ public class Spinball : MonoBehaviour
         }
     }
 
+    private void OnCollisionStay(Collision collision)
+    {
+        if (collision.transform.tag == "Ground")
+        {
+            //if (GroundedCheck(collision)) grounded = true;
+            if (!moving)
+                rigidbody.angularDamping = rigidbody.linearDamping = deceleration;
+        }
+    }
+
     public bool ableToJump() { return canJump; }
 
     public void AddBoon(BoonInfo boon)
     {
-        actualMoveSpeed *= (1 + boon.speedBuff);
-        actualJumpHeight *= (1 + boon.jumpBuff);
+        actualMoveSpeed += (moveScalar * boon.speedBuff);
+        actualJumpHeight += (jumpScalar * boon.jumpBuff);
 
         PlayerPrefs.SetFloat("moveSpeed", actualMoveSpeed);
         PlayerPrefs.SetFloat("jumpHeight", actualJumpHeight);
@@ -144,5 +141,11 @@ public class Spinball : MonoBehaviour
         canPlayLandSFX = false;
         yield return new WaitForSeconds(1f);
         canPlayLandSFX = true;
+    }
+
+    public void loadBoonDataPrefs()
+    {
+        actualMoveSpeed = PlayerPrefs.GetFloat("moveSpeed", moveScalar);
+        actualJumpHeight = PlayerPrefs.GetFloat("jumpHeight", jumpScalar);
     }
 }

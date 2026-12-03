@@ -3,6 +3,7 @@ using UnityEngine;
 public class Boon : MonoBehaviour
 {
     public BoonInfo info;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -13,12 +14,6 @@ public class Boon : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     void OnTriggerEnter(Collider collision)
     {
         if (collision.transform.tag == "Player")
@@ -26,6 +21,7 @@ public class Boon : MonoBehaviour
             Debug.Log("Collected boon");
             PlayerPrefs.SetInt("booncount", PlayerPrefs.GetInt("booncount", 0) + 1);
             AudioManager.instance.Play("boon", transform);
+            UIManager.addScore(250);
 
             collision.GetComponent<Spinball>().AddBoon(info);
 
