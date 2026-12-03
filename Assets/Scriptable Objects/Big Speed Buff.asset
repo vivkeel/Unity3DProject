@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66893dd5ca8f2ef42ac43fba9cd1e49c, type: 3}
   m_Name: Big Speed Buff
   m_EditorClassIdentifier: Assembly-CSharp::BoonInfo
-  speedBuff: 0.702
+  speedBuff: 0.08
   jumpBuff: 0

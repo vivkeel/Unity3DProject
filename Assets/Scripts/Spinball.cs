@@ -36,8 +36,15 @@ public class Spinball : MonoBehaviour
         moving = looking = false;
         canJump = canPlayLandSFX = true;
 
-        actualMoveSpeed = moveScalar;
-        actualJumpHeight = jumpScalar;
+        if (PlayerPrefs.GetFloat("moveSpeed", moveScalar) != 0)
+            actualMoveSpeed = PlayerPrefs.GetFloat("moveSpeed", moveScalar);
+        else
+            actualMoveSpeed = moveScalar;
+
+        if (PlayerPrefs.GetFloat("jumpHeight", jumpScalar) != 0)
+            actualJumpHeight = PlayerPrefs.GetFloat("jumpHeight", jumpScalar);
+        else
+            actualJumpHeight = jumpScalar;
     }
 
     // Update is called once per frame
@@ -109,7 +116,6 @@ public class Spinball : MonoBehaviour
     {
         if (collision.transform.tag == "Ground")
         {
-            //if (GroundedCheck(collision)) grounded = true;
             if (!moving)
                 rigidbody.angularDamping = rigidbody.linearDamping = deceleration;
         }
@@ -141,11 +147,5 @@ public class Spinball : MonoBehaviour
         canPlayLandSFX = false;
         yield return new WaitForSeconds(1f);
         canPlayLandSFX = true;
-    }
-
-    public void loadBoonDataPrefs()
-    {
-        actualMoveSpeed = PlayerPrefs.GetFloat("moveSpeed", moveScalar);
-        actualJumpHeight = PlayerPrefs.GetFloat("jumpHeight", jumpScalar);
     }
 }
