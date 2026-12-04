@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class ButtonManager : MonoBehaviour
 {
+    // various button functions to load scenes 
     static public void TitleScreen()
     {
         SceneManager.LoadScene("Title");
@@ -24,7 +25,7 @@ public class ButtonManager : MonoBehaviour
 
     static public void SampleScene()
     {
-        PlayerPrefs.SetInt("startedGame", 1);
+        PlayerPrefs.SetInt("startedGame", 1); // making sure the game now it's started
         SceneManager.LoadScene("SampleScene");
     }
 
@@ -35,21 +36,23 @@ public class ButtonManager : MonoBehaviour
 
     static public void NewGame()
     {
-        PlayerPrefs.SetInt("startedGame", 1);
+        PlayerPrefs.SetInt("startedGame", 1); // making sure the game now it's started
         SceneManager.LoadScene("Level");
     }
 
     static public void Continue()
     {
-        if (PlayerPrefs.GetInt("startedGame", 0) != 1) return;
+        if (PlayerPrefs.GetInt("startedGame", 0) != 1) return; // only perform if game has been started
         else NewGame();
     }
 
+    // quit application
     static public void QuitGame()
     {
         Application.Quit();
     }
 
+    // reset player prefs for when starting a new game
     static public void ResetPlayerPrefs()
     {
         PlayerPrefs.SetInt("score", 0);

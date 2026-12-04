@@ -10,33 +10,40 @@ using Unity.Cinemachine;
 public class Spinball : MonoBehaviour
 {
     private Rigidbody rigidbody;
-    private Vector2 inputVector;
-    private bool moving;
-    private bool looking;
 
-    private Vector2 horizontalInput;
-    private Vector2 lookInput;
+    // input values
+    private bool moving;
+    private Vector2 inputVector;
+    
+    // move scalars
     public float moveScalar;
     public float jumpScalar;
+
+    // buffed move scalars (from boons)
     private float actualMoveSpeed;
     private float actualJumpHeight;
+
+    // slowing down player when not inputting
     [Range(0, 15)]
     public float deceleration;
-    public Camera camera;
-    [Range(0f, 100f)]
-    public float cameraSpeed;
-    private bool canJump;
-    private bool canPlayLandSFX;
+
+    // bools
+    private bool canJump; // if player hasnt jumped and has landed, player Can Jump (hence the name)
+    private bool canPlayLandSFX; // if true, plays sfx and adds particles when player lands
+
+    // instantiates particles when landing (has a cooldown)
     public GameObject smokeCloudParticles;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // initalizations
         rigidbody = GetComponent<Rigidbody>();
         inputVector = Vector2.zero;
-        moving = looking = false;
+        moving = false;
         canJump = canPlayLandSFX = true;
 
+        // retrieving player prefs (if possible)
         if (PlayerPrefs.GetFloat("moveSpeed", moveScalar) != 0)
             actualMoveSpeed = PlayerPrefs.GetFloat("moveSpeed", moveScalar);
         else
@@ -48,15 +55,17 @@ public class Spinball : MonoBehaviour
             actualJumpHeight = jumpScalar;
     }
 
+    // move every fixed frame via movement vector given by move()
     void FixedUpdate()
     {
         if (moving) 
         {
-            Vector3 moveVector = new Vector3(inputVector.x, 0, inputVector.y) * actualMoveSpeed;
-            rigidbody.AddForce(moveVector);
+            rigidbody.AddForce(new Vector3(inputVector.x, 0, inputVector.y) * actualMoveSpeed);
         } 
     }
 
+    // move input action
+    // doesnt actually perform movement, sets movement vector to read value to apply in fixedupdate()
     public void Move(InputAction.CallbackContext context)
     {
         if (context.action.WasPerformedThisDynamicUpdate())
@@ -70,9 +79,10 @@ public class Spinball : MonoBehaviour
         }
     }
 
+    // jump input action
     public void Jump(InputAction.CallbackContext context)
     {
-        if (!canJump) return;
+        if (!canJump) return; // hasnt consumed jump yet
 
         if (context.performed)
         {
@@ -82,20 +92,7 @@ public class Spinball : MonoBehaviour
         }
     }
 
-    public void Look(InputAction.CallbackContext context)
-    {
-        if (context.action.WasPerformedThisDynamicUpdate())
-        {
-            looking = true;
-            lookInput = context.ReadValue<Vector2>().normalized;
-        }
-        else if (context.action.WasReleasedThisDynamicUpdate())
-        {
-            looking = false;
-            lookInput = Vector3.zero;
-        }
-    }
-
+    // when player lands on ground, the player is able to jump again. also, regardless of previous jumps, plays landing particles and sfx
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.transform.tag == "Ground")
@@ -110,6 +107,7 @@ public class Spinball : MonoBehaviour
         }
     }
 
+    // apply kinetic friction to player
     private void OnCollisionStay(Collision collision)
     {
         if (collision.transform.tag == "Ground")
@@ -119,8 +117,8 @@ public class Spinball : MonoBehaviour
         }
     }
 
-    public bool ableToJump() { return canJump; }
 
+    // adding buff to player and updates player pref
     public void AddBoon(BoonInfo boon)
     {
         actualMoveSpeed += (moveScalar * boon.speedBuff);
@@ -129,6 +127,8 @@ public class Spinball : MonoBehaviour
         PlayerPrefs.SetFloat("moveSpeed", actualMoveSpeed);
         PlayerPrefs.SetFloat("jumpHeight", actualJumpHeight);
     }
+
+    // either function returns buff amount as a ratio to original amount minus one
 
     public float getTotalSpeedBuff ()
     {
@@ -140,6 +140,7 @@ public class Spinball : MonoBehaviour
         return (actualJumpHeight / jumpScalar) - 1f;
     }
 
+    // land sound effect and particle cooldown 
     private IEnumerator LandSFXCooldown()
     {
         canPlayLandSFX = false;

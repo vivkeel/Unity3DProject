@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// an object that when touched, the player has won and displays a win screen
 public class Goalpost : MonoBehaviour
 {
     void OnTriggerEnter(Collider collision)

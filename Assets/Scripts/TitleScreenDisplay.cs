@@ -3,12 +3,13 @@ using UnityEngine;
 
 public class TitleScreenDisplay : MonoBehaviour
 {
+    // number displays
     public TextMeshProUGUI coinCount;
     public TextMeshProUGUI boonCount;
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI timeText;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // updated text to the data stored
     void Start()
     {
         if (PlayerPrefs.GetInt("startedGame", 0) == 1)
@@ -17,7 +18,7 @@ public class TitleScreenDisplay : MonoBehaviour
             if (boonCount != null) boonCount.SetText("Boons: " + PlayerPrefs.GetInt("booncount", 0).ToString());
             if (scoreText != null) scoreText.SetText("Score: " + PlayerPrefs.GetInt("score", 0).ToString());
             if (timeText != null) timeText.SetText("Elapsed time: " + PlayerPrefs.GetInt("time", 0).ToString());
-        } else
+        } else // display default slogan text or whatever if game hasn't started
         {
             if (coinCount != null) coinCount.SetText("Collect coins!");
             if (boonCount != null) boonCount.SetText("Get buffed with Boons!");

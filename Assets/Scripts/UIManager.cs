@@ -3,24 +3,29 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
-    static private UIManager instance;
-    public Spinball spinball;
+    static private UIManager instance; // singleton
+    public Spinball spinball; // player
+
+    // text on ui
     public TextMeshProUGUI timeText;
     public TextMeshProUGUI boonCountText;
     public TextMeshProUGUI coinCountText;
     public TextMeshProUGUI speedBuffText;
     public TextMeshProUGUI jumpBuffText;
     public TextMeshProUGUI scoreText;
+
+    // stored values for score and time elapsed
     private int score;
     private int startTime;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // starting... gets int values from player prefs
     void Start()
     {
         score = PlayerPrefs.GetInt("score", 0);
         startTime = PlayerPrefs.GetInt("time", 0);
     }
 
+    // singleton
     void Awake()
     {
         if (instance == null)
@@ -32,7 +37,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
+    // every frame, update data to match what is stored
     void Update()
     {
         if (timeText      != null) timeText.SetText(Mathf.FloorToInt(Time.timeSinceLevelLoad + startTime).ToString());
@@ -51,16 +56,19 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    // return time elapsed
     static public int getTimeElapsed()
     {
         return Mathf.FloorToInt(Time.timeSinceLevelLoad + instance.startTime);
     }
 
+    // set time elapsed (when loading a game)
     static public void setTimeElapsed()
     {
         PlayerPrefs.SetInt("time", Mathf.FloorToInt(Time.timeSinceLevelLoad + instance.startTime));
     }
 
+    // get score for display or whatnot
     static public int getScore()
     {
         return instance.score;

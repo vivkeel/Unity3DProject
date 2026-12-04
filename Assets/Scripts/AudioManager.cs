@@ -3,11 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 
 
-// basing this script off of this video: https://www.youtube.com/watch?v=DU7cgVsU2rM
+// basing this script off of the one made in class and this video: https://www.youtube.com/watch?v=DU7cgVsU2rM
 public class AudioManager : MonoBehaviour
 {
     // singleton wow
     public static AudioManager instance;
+
+    // volume sliders
     [Range(0f, 1f)]
     public float masterVolume;
     [Range(0f, 1f)]
@@ -15,8 +17,13 @@ public class AudioManager : MonoBehaviour
     [Range(0f, 1f)]
     public float sfxVolume;
 
+    // sound source obj
     [SerializeField] private AudioSource soundFXObject;
+
+    // list of all available sounds (scripted objects)
     public List<Sound> sounds;
+
+    // this bool ensures that the manager is playing music
     private bool hasPlayedMusic;
 
     // more singleton shenanigans
@@ -24,6 +31,7 @@ public class AudioManager : MonoBehaviour
     {
         hasPlayedMusic = false;
 
+        // die if already exists, otherwise audio manager is this
         if (instance == null)
         {
             instance = this;
@@ -35,6 +43,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    // updating volume and checking if music has played every frame
     private void Update()
     {
         if (PlayerPrefs.HasKey("masterVolume"))
@@ -60,8 +69,8 @@ public class AudioManager : MonoBehaviour
     {
         // new sound
         AudioSource audioSource = Instantiate(soundFXObject, spawnTransform.position, Quaternion.identity, transform);
-        // set its audio to the passed clip
 
+        // searching for sound by the passed key (string)
         Sound sound = null;
 
         foreach (Sound s in sounds) {
@@ -72,15 +81,17 @@ public class AudioManager : MonoBehaviour
             }
         }
 
+        // NOT FOUND
         if (sound == null)
         {
             Debug.Log("failed to play sound: invalid name");
             return;
         }
 
+        // set its audio to the passed clip via the scripted object
         audioSource.clip = sound.sfx;
 
-        // set volume to passed volume 
+        // set volume with sound's volume and volume sliders
         if (sound.type == SoundType.Music)
             audioSource.volume = Mathf.Clamp(sound.volume, 0, musicVolume) * masterVolume;
         else
@@ -89,7 +100,7 @@ public class AudioManager : MonoBehaviour
         // play it!
         audioSource.Play();
 
-        // get the length of the clip to destroy it once it has passed
+        // get the length of the clip to destroy it once it has passed if doesnt loop
         if (!sound.loop)
         {
             float clipLength = audioSource.clip.length;

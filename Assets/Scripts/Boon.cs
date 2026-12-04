@@ -4,16 +4,18 @@ public class Boon : MonoBehaviour
 {
     public BoonInfo info;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // making sure the boon has buff info. if not do random bullcrap
     void Start()
     {
         if (info == null)
         {
             info = new BoonInfo();
             info.speedBuff = Random.Range(0f, 1f);
+            info.jumpBuff  = Random.Range(0f, 1f);
         }
     }
 
+    // when player collects coin, apply buff to player and destroy the boon
     void OnTriggerEnter(Collider collision)
     {
         if (collision.transform.tag == "Player")
