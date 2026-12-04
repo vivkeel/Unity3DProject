@@ -782,9 +782,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "\"Basic Retro Jump\" by CJspellsfish on freesound.org\n\"CollectCoin.wav\"
-    by bradwesson on freesound.org\n\"Light Magic - [Rpg] 1\" by colorsCrimsonTears
-    on freesound.org \n\"retro landing\" by EtherAudio on freesound.org \n\"Video
-    Game Land\" by FoolBoyMedia on freesound.org"
+    by bradwesson on freesound.org\n\"Crowd Cheer II\" and \"Video Game Land\" by
+    FoolBoyMedia on freesound.org\n\"Light Magic - [Rpg] 1\" by colorsCrimsonTears
+    on freesound.org \n\"retro landing\" by EtherAudio on freesound.org "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -811,7 +811,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 52.7
+  m_fontSize: 72
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -828,7 +828,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
+  m_TextWrappingMode: 2
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
