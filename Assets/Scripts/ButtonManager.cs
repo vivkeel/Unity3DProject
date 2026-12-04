@@ -36,15 +36,13 @@ public class ButtonManager : MonoBehaviour
     static public void NewGame()
     {
         PlayerPrefs.SetInt("startedGame", 1);
-        //SceneManager.LoadScene(scenename);
+        SceneManager.LoadScene("Level");
     }
 
     static public void Continue()
     {
         if (PlayerPrefs.GetInt("startedGame", 0) != 1) return;
-
-        else SampleScene();
-        //else NewGame();
+        else NewGame();
     }
 
     static public void QuitGame()

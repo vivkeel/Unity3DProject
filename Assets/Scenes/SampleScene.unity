@@ -2318,8 +2318,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e1b391ba3285b64a97b385432c54e55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spinball
-  moveScalar: 15
-  jumpScalar: 350
+  moveScalar: 5
+  jumpScalar: 200
   deceleration: 0.5
   camera: {fileID: 364090765}
   cameraSpeed: 0
@@ -4045,7 +4045,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 541989720456475505, guid: 02f09fa78310f6f4e829cf093c48bbfc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.02
+      value: 3.78
       objectReference: {fileID: 0}
     - target: {fileID: 541989720456475505, guid: 02f09fa78310f6f4e829cf093c48bbfc, type: 3}
       propertyPath: m_LocalPosition.y
